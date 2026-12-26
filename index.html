@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Oyun Dünyası</title>
+
+    <style>
+        body {
+            background-color: #151515;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        h1 {
+            color: lime;
+            text-align: center;
+        }
+
+        h2 {
+            color: cyan;
+        }
+
+        input {
+            padding: 12px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            max-width: 90%;
+            margin: 5px 0;
+        }
+
+        button {
+            padding: 12px 20px;
+            background-color: lime;
+            color: black;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .sil {
+            background-color: #c62828;
+            color: white;
+            margin-top: 10px;
+        }
+
+        .oyunlar {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .kart {
+            background-color: #252525;
+            padding: 20px;
+            border-radius: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        summary {
+            color: lime;
+            cursor: pointer;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🎮 Oyun Dünyası</h1>
+    <p>En sevdiğim oyunların tanıtım sitesi.</p>
+
+    <input id="arama"
+           placeholder="Oyun ara..."
+           aria-label="Oyun ara">
+
+    <h2>Oyun Ekle</h2>
+
+    <form id="oyunFormu">
+        <input id="oyunAdi"
+               placeholder="Oyun adı"
+               maxlength="80"
+               required>
+
+        <input id="aciklama"
+               placeholder="Oyun açıklaması"
+               maxlength="250"
+               required>
+
+        <button type="submit">Oyun Ekle</button>
+    </form>
+
+    <p id="durum" aria-live="polite"></p>
+
+    <div class="oyunlar">
+        <div class="kart">
+            <h2>Counter-Strike 2</h2>
+            <p>Takım tabanlı rekabetçi FPS.</p>
+            <details>
+                <summary>Detayları Göster</summary>
+                <p>Geliştirici: Valve</p>
+            </details>
+        </div>
+
+        <div class="kart">
+            <h2>Minecraft</h2>
+            <p>İnşa ve keşif oyunu.</p>
+            <details>
+                <summary>Detayları Göster</summary>
+                <p>Geliştirici: Mojang Studios</p>
+            </details>
+        </div>
+
+        <div class="kart">
+            <h2>GTA V</h2>
+            <p>Açık dünya aksiyon oyunu.</p>
+            <details>
+                <summary>Detayları Göster</summary>
+                <p>Geliştirici: Rockstar North</p>
+            </details>
+        </div>
+    </div>
+
+    <script>
+        let kayitliOyunlar = JSON.parse(
+            localStorage.getItem("oyunlar") || "[]"
+        );
+
+        function filtrele() {
+            let arama = document.getElementById("arama")
+                .value.toLowerCase();
+
+            document.querySelectorAll(".kart")
+                .forEach(function(kart) {
+                    kart.hidden = !kart.textContent
+                        .toLowerCase().includes(arama);
+                });
+        }
+
+        function kaydet() {
+            localStorage.setItem(
+                "oyunlar",
+                JSON.stringify(kayitliOyunlar)
+            );
+        }
+
+        function kartlariGoster() {
+            document.querySelectorAll(".eklenen")
+                .forEach(function(kart) {
+                    kart.remove();
+                });
+
+            kayitliOyunlar.forEach(function(oyun, index) {
+                let kart = document.createElement("div");
+                kart.className = "kart eklenen";
+
+                let baslik = document.createElement("h2");
+                baslik.textContent = oyun.ad;
+
+                let yazi = document.createElement("p");
+                yazi.textContent = oyun.aciklama;
+
+                let buton = document.createElement("button");
+                buton.textContent = "Oyunu Sil";
+                buton.className = "sil";
+
+                buton.addEventListener("click", function() {
+                    if (!confirm("Bu oyunu silmek istiyor musun?")) {
+                        return;
+                    }
+
+                    kayitliOyunlar.splice(index, 1);
+                    kaydet();
+                    kartlariGoster();
+
+                    document.getElementById("durum")
+                        .textContent = "Oyun silindi.";
+                });
+
+                kart.appendChild(baslik);
+                kart.appendChild(yazi);
+                kart.appendChild(buton);
+
+                document.querySelector(".oyunlar")
+                    .appendChild(kart);
+            });
+
+            filtrele();
+        }
+
+        document.getElementById("arama")
+            .addEventListener("input", filtrele);
+
+        document.getElementById("oyunFormu")
+            .addEventListener("submit", function(event) {
+                event.preventDefault();
+
+                let ad = document.getElementById("oyunAdi")
+                    .value.trim();
+
+                let aciklama = document.getElementById("aciklama")
+                    .value.trim();
+
+                if (!ad || !aciklama) return;
+
+                kayitliOyunlar.push({
+                    ad: ad,
+                    aciklama: aciklama
+                });
+
+                kaydet();
+
+                document.getElementById("arama").value = "";
+                document.getElementById("oyunFormu").reset();
+                document.getElementById("durum")
+                    .textContent = "Oyun kaydedildi!";
+
+                kartlariGoster();
+            });
+
+        kartlariGoster();
+    </script>
+</body>
+</html>
