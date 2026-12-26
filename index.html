@@ -6,72 +6,51 @@
     <title>Oyun Dünyası</title>
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             margin: 0;
             background: #0b1020;
-            color: #f1f5f9;
+            color: white;
             font-family: Arial, sans-serif;
         }
 
         header {
             padding: 20px 6%;
             background: #111827;
-            border-bottom: 1px solid #334155;
+            color: #c4b5fd;
             font-size: 22px;
             font-weight: bold;
-            color: #a78bfa;
         }
 
         .hero {
-            padding: 65px 6%;
             text-align: center;
-            background: linear-gradient(
-                125deg, #312e81, #6d28d9, #0e7490
-            );
+            padding: 55px 20px;
+            background: linear-gradient(120deg, #312e81, #7c3aed, #0e7490);
         }
 
-        .hero h1 {
-            margin: 0 0 14px;
-            font-size: clamp(32px, 6vw, 64px);
-        }
-
-        .hero p {
-            font-size: 18px;
-            line-height: 1.6;
-        }
+        h1 { font-size: clamp(32px, 6vw, 60px); }
 
         main {
-            max-width: 1400px;
+            max-width: 1300px;
             margin: auto;
             padding: 30px 6%;
         }
 
-        h2 {
-            margin-top: 0;
-        }
-
         input {
+            width: 100%;
+            padding: 14px;
+            margin: 6px 0;
             background: #1e293b;
             color: white;
-            padding: 14px;
             border: 1px solid #475569;
             border-radius: 10px;
             font-size: 16px;
-            width: 100%;
-        }
-
-        input:focus {
-            outline: 2px solid #a78bfa;
         }
 
         .oyunlar {
             display: grid;
-            grid-template-columns:
-                repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
             gap: 22px;
             margin: 25px 0;
         }
@@ -81,38 +60,27 @@
             border: 1px solid #334155;
             border-radius: 18px;
             overflow: hidden;
-            transition: transform .2s, box-shadow .2s;
+            transition: transform .2s;
         }
 
-        .kart:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px #7c3aed44;
-        }
+        .kart:hover { transform: translateY(-5px); }
 
         .kapak {
-            min-height: 125px;
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .simge {
+            height: 170px;
             display: grid;
             place-items: center;
             font-size: 48px;
             background: linear-gradient(120deg, #4338ca, #9333ea);
         }
 
-        .minecraft {
-            background: linear-gradient(120deg, #166534, #65a30d);
-        }
-
-        .gta {
-            background: linear-gradient(120deg, #9f1239, #ea580c);
-        }
-
-        .icerik {
-            padding: 22px;
-        }
-
-        .icerik h3 {
-            margin: 12px 0;
-            font-size: 23px;
-        }
+        .icerik { padding: 20px; }
 
         .icerik p {
             color: #cbd5e1;
@@ -120,17 +88,14 @@
             overflow-wrap: anywhere;
         }
 
+        h3 { overflow-wrap: anywhere; }
+
         .etiket {
-            display: inline-block;
             background: #312e81;
             color: #ddd6fe;
             padding: 6px 12px;
             border-radius: 20px;
             font-size: 13px;
-        }
-
-        details {
-            margin-top: 15px;
         }
 
         summary {
@@ -139,52 +104,33 @@
         }
 
         .panel {
-            background: #172033;
-            border: 1px solid #334155;
-            border-radius: 18px;
             padding: 24px;
-            margin-top: 30px;
-        }
-
-        form {
-            display: grid;
-            gap: 12px;
+            background: #172033;
+            border-radius: 18px;
         }
 
         button {
-            border: none;
-            padding: 13px 20px;
-            border-radius: 10px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
             background: #7c3aed;
             color: white;
-        }
-
-        button:hover {
-            background: #6d28d9;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
         }
 
         .sil {
             background: #b91c1c;
-            margin-top: 10px;
-        }
-
-        .sil:hover {
-            background: #991b1b;
+            margin-top: 12px;
         }
 
         footer {
             text-align: center;
             padding: 25px;
             color: #94a3b8;
-            border-top: 1px solid #334155;
         }
 
-        [hidden] {
-            display: none !important;
-        }
+        [hidden] { display: none !important; }
     </style>
 </head>
 
@@ -193,37 +139,25 @@
 
     <section class="hero">
         <h1>Oyun Dünyası</h1>
-        <p>Favori oyunlarını keşfet, ara ve kendi oyun listeni oluştur.</p>
+        <p>Oyunları keşfet ve kendi listeni oluştur.</p>
     </section>
 
     <main>
         <h2>Oyunları Keşfet</h2>
-
-        <input id="arama"
-               placeholder="🔎 Oyun ara..."
-               aria-label="Oyun ara">
+        <input id="arama" placeholder="Oyun ara..." aria-label="Oyun ara">
 
         <div class="oyunlar" id="liste"></div>
-
         <p id="sonucYok" hidden>Oyun bulunamadı.</p>
 
         <section class="panel">
             <h2>Oyun Ekle</h2>
-
             <form id="oyunFormu">
-                <input id="oyunAdi"
-                       placeholder="Oyun adı"
-                       maxlength="80"
-                       required>
-
-                <input id="aciklama"
-                       placeholder="Oyun açıklaması"
-                       maxlength="250"
-                       required>
-
+                <input id="oyunAdi" placeholder="Oyun adı"
+                       maxlength="80" required>
+                <input id="aciklama" placeholder="Oyun açıklaması"
+                       maxlength="250" required>
                 <button type="submit">+ Oyun Ekle</button>
             </form>
-
             <p id="durum" aria-live="polite"></p>
         </section>
     </main>
@@ -237,185 +171,139 @@
                 aciklama: "Takım tabanlı rekabetçi FPS oyunu.",
                 tur: "FPS",
                 gelistirici: "Valve",
-                simge: "🎯",
-                renk: ""
+                resim: "cs2.jpg"
             },
             {
                 ad: "Minecraft",
-                aciklama: "İnşa, keşif ve hayatta kalma oyunu.",
+                aciklama: "İnşa ve keşif oyunu.",
                 tur: "Sandbox",
                 gelistirici: "Mojang Studios",
-                simge: "⛏️",
-                renk: "minecraft"
+                resim: "minecraft.jpg"
             },
             {
                 ad: "GTA V",
                 aciklama: "Açık dünya aksiyon oyunu.",
                 tur: "Aksiyon",
                 gelistirici: "Rockstar North",
-                simge: "🚗",
-                renk: "gta"
+                resim: "gta-v.jpg"
             }
         ];
 
-        let kayitliOyunlar = [];
-
+        let oyunlar = [];
         const liste = document.getElementById("liste");
         const arama = document.getElementById("arama");
         const durum = document.getElementById("durum");
 
         try {
-            kayitliOyunlar = JSON.parse(
-                localStorage.getItem("oyunlar") || "[]"
-            );
-
-            if (!Array.isArray(kayitliOyunlar)) {
-                kayitliOyunlar = [];
-            }
-        } catch (hata) {
-            durum.textContent = "Eski kayıtlar yüklenemedi.";
+            const kayit = JSON.parse(localStorage.getItem("oyunlar") || "[]");
+            if (Array.isArray(kayit)) oyunlar = kayit;
+        } catch {
+            durum.textContent = "Kayıtlar yüklenemedi.";
         }
 
-        function elemanOlustur(tur, metin, sinif) {
-            const eleman = document.createElement(tur);
-            eleman.textContent = metin;
-
-            if (sinif) eleman.className = sinif;
-
-            return eleman;
+        function eleman(tur, metin, sinif) {
+            const e = document.createElement(tur);
+            e.textContent = metin;
+            if (sinif) e.className = sinif;
+            return e;
         }
 
-        function filtrele() {
-            const kelime = arama.value.trim().toLocaleLowerCase("tr");
-            let gorunen = 0;
-
-            document.querySelectorAll(".kart").forEach(function(kart) {
-                const metin = kart.textContent.toLocaleLowerCase("tr");
-                kart.hidden = !metin.includes(kelime);
-
-                if (!kart.hidden) gorunen++;
-            });
-
-            document.getElementById("sonucYok").hidden = gorunen > 0;
-        }
-
-        function kaydet() {
+        function kaydet(yeniListe) {
             try {
-                localStorage.setItem(
-                    "oyunlar",
-                    JSON.stringify(kayitliOyunlar)
-                );
+                localStorage.setItem("oyunlar", JSON.stringify(yeniListe));
+                oyunlar = yeniListe;
                 return true;
-            } catch (hata) {
+            } catch {
                 durum.textContent = "Tarayıcı kayda izin vermedi.";
                 return false;
             }
         }
 
-        function kartlariGoster() {
+        function filtrele() {
+            const kelime = arama.value.trim().toLocaleLowerCase("tr");
+            let sayi = 0;
+
+            document.querySelectorAll(".kart").forEach(kart => {
+                kart.hidden = !kart.textContent.toLocaleLowerCase("tr")
+                    .includes(kelime);
+                if (!kart.hidden) sayi++;
+            });
+
+            document.getElementById("sonucYok").hidden = sayi > 0;
+        }
+
+        function goster() {
             liste.replaceChildren();
 
             function kartEkle(oyun, index) {
-                const kart = elemanOlustur("article", "", "kart");
+                const kart = eleman("article", "", "kart");
+                const simge = eleman("div", "🎮", "simge");
 
-                const kapak = elemanOlustur(
-                    "div",
-                    oyun.simge || "🎮",
-                    "kapak"
-                );
+                if (oyun.resim) {
+                    const resim = document.createElement("img");
+                    resim.src = oyun.resim;
+                    resim.alt = oyun.ad + " kapağı";
+                    resim.className = "kapak";
+                    resim.addEventListener("error", () => {
+                        resim.replaceWith(simge);
+                    });
+                    kart.appendChild(resim);
+                } else {
+                    kart.appendChild(simge);
+                }
 
-                if (oyun.renk) kapak.classList.add(oyun.renk);
-
-                const icerik = elemanOlustur("div", "", "icerik");
-
-                icerik.appendChild(
-                    elemanOlustur("span", oyun.tur || "Oyun", "etiket")
-                );
-
-                icerik.appendChild(elemanOlustur("h3", oyun.ad));
-                icerik.appendChild(elemanOlustur("p", oyun.aciklama));
+                const icerik = eleman("div", "", "icerik");
+                icerik.appendChild(eleman("span", oyun.tur || "Oyun", "etiket"));
+                icerik.appendChild(eleman("h3", oyun.ad));
+                icerik.appendChild(eleman("p", oyun.aciklama));
 
                 if (oyun.gelistirici) {
                     const detay = document.createElement("details");
-
-                    detay.appendChild(
-                        elemanOlustur("summary", "Detayları Göster")
-                    );
-
-                    detay.appendChild(
-                        elemanOlustur("p", "Geliştirici: " + oyun.gelistirici)
-                    );
-
+                    detay.appendChild(eleman("summary", "Detayları Göster"));
+                    detay.appendChild(eleman("p", "Geliştirici: " + oyun.gelistirici));
                     icerik.appendChild(detay);
                 }
 
                 if (index !== null) {
-                    const sil = elemanOlustur("button", "Oyunu Sil", "sil");
-
-                    sil.addEventListener("click", function() {
+                    const sil = eleman("button", "Oyunu Sil", "sil");
+                    sil.onclick = () => {
                         if (!confirm("Bu oyunu silmek istiyor musun?")) return;
-
-                        const eskiListe = kayitliOyunlar.slice();
-                        kayitliOyunlar.splice(index, 1);
-
-                        if (!kaydet()) {
-                            kayitliOyunlar = eskiListe;
-                            return;
+                        if (kaydet(oyunlar.filter((_, i) => i !== index))) {
+                            goster();
+                            durum.textContent = "Oyun silindi.";
                         }
-
-                        kartlariGoster();
-                        durum.textContent = "Oyun silindi.";
-                    });
-
+                    };
                     icerik.appendChild(sil);
                 }
 
-                kart.appendChild(kapak);
                 kart.appendChild(icerik);
                 liste.appendChild(kart);
             }
 
-            ornekler.forEach(function(oyun) {
-                kartEkle(oyun, null);
-            });
-
-            kayitliOyunlar.forEach(function(oyun, index) {
-                kartEkle(oyun, index);
-            });
-
+            ornekler.forEach(oyun => kartEkle(oyun, null));
+            oyunlar.forEach((oyun, i) => kartEkle(oyun, i));
             filtrele();
         }
 
         arama.addEventListener("input", filtrele);
 
-        document.getElementById("oyunFormu")
-            .addEventListener("submit", function(event) {
-                event.preventDefault();
+        document.getElementById("oyunFormu").onsubmit = event => {
+            event.preventDefault();
 
-                const ad = document.getElementById("oyunAdi").value.trim();
-                const aciklama =
-                    document.getElementById("aciklama").value.trim();
+            const ad = document.getElementById("oyunAdi").value.trim();
+            const aciklama = document.getElementById("aciklama").value.trim();
 
-                if (!ad || !aciklama) return;
+            if (!ad || !aciklama) return;
 
-                kayitliOyunlar.push({
-                    ad: ad,
-                    aciklama: aciklama
-                });
-
-                if (!kaydet()) {
-                    kayitliOyunlar.pop();
-                    return;
-                }
-
+            if (kaydet([...oyunlar, { ad, aciklama }])) {
                 event.target.reset();
                 arama.value = "";
-
-                kartlariGoster();
+                goster();
                 durum.textContent = "Oyun kaydedildi!";
-            });
+            }
+        };
 
-        kartlariGoster();
+        goster();
     </script>
 </body>
 </html>
